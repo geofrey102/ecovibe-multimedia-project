@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoVibe - Multimedia Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- AUDIO: Background music -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">🌿 EcoVibe</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#data">Data</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+        </ul>
+        <button id="audioToggle" class="audio-btn">🔊 Sound On</button>
+    </nav>
+
+    <!-- SECTION 1: HOME (Video + Animation) -->
+    <section id="home" class="hero-section">
+        <div class="video-overlay"></div>
+        <video autoplay muted loop class="hero-video">
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <h1>🌍 Our Planet Needs You</h1>
+            <p class="hero-subtitle">Interactive multimedia experience with video, audio, animation, graphics, and interactivity.</p>
+            <div class="hero-buttons">
+                <a href="#data" class="btn btn-primary">📊 Explore Data</a>
+                <a href="#quiz" class="btn btn-secondary">🎮 Take Quiz</a>
+            </div>
+        </div>
+        <div class="floating-particles">
+            <span>🍃</span><span>🍃</span><span>🍃</span><span>🍃</span><span>🍃</span>
+        </div>
+    </section>
+
+    <!-- SECTION 2: DATA VISUALIZATION -->
+    <section id="data" class="data-section">
+        <h2>📈 Global Temperature Anomalies (1880-2024)</h2>
+        <p class="section-desc">Click any bar to hear narration.</p>
+        
+        <div class="chart-container">
+            <div class="chart-bar" data-year="1880" onclick="playNarration(this)">
+                <div class="bar-fill" style="height:20%;background:linear-gradient(to top,#4facfe,#00f2fe)"></div>
+                <span class="bar-label">1880</span>
+                <span class="bar-value">-0.16°C</span>
+            </div>
+            <div class="chart-bar" data-year="1920" onclick="playNarration(this)">
+                <div class="bar-fill" style="height:15%;background:linear-gradient(to top,#4facfe,#00f2fe)"></div>
+                <span class="bar-label">1920</span>
+                <span class="bar-value">-0.27°C</span>
+            </div>
+            <div class="chart-bar" data-year="1960" onclick="playNarration(this)">
+                <div class="bar-fill" style="height:35%;background:linear-gradient(to top,#fa709a,#fee140)"></div>
+                <span class="bar-label">1960</span>
+                <span class="bar-value">-0.03°C</span>
+            </div>
+            <div class="chart-bar" data-year="1980" onclick="playNarration(this)">
+                <div class="bar-fill" style="height:55%;background:linear-gradient(to top,#fa709a,#fee140)"></div>
+                <span class="bar-label">1980</span>
+                <span class="bar-value">+0.26°C</span>
+            </div>
+            <div class="chart-bar" data-year="2000" onclick="playNarration(this)">
+                <div class="bar-fill" style="height:70%;background:linear-gradient(to top,#ff6b6b,#ee5a24)"></div>
+                <span class="bar-label">2000</span>
+                <span class="bar-value">+0.40°C</span>
+            </div>
+            <div class="chart-bar" data-year="2024" onclick="playNarration(this)">
+                <div class="bar-fill pulse" style="height:100%;background:linear-gradient(to top,#ff0844,#ffb199)"></div>
+                <span class="bar-label">2024</span>
+                <span class="bar-value hot">+1.28°C</span>
+            </div>
+        </div>
+
+        <div id="narrationBox" class="narration-box">👆 Click any bar above</div>
+
+        <div class="svg-infographic">
+            <h3>🌊 Ocean Coverage</h3>
+            <svg viewBox="0 0 200 200" class="earth-svg">
+                <circle cx="100" cy="100" r="90" fill="#1e3a5f" stroke="#4facfe" stroke-width="3"/>
+                <path d="M30 80 Q60 50 90 80 T150 80" fill="none" stroke="#00f2fe" stroke-width="4" opacity="0.7"/>
+                <path d="M40 120 Q80 100 120 130 T170 110" fill="none" stroke="#00f2fe" stroke-width="4" opacity="0.7"/>
+                <text x="100" y="105" text-anchor="middle" fill="white" font-size="24" font-weight="bold">71%</text>
+                <text x="100" y="125" text-anchor="middle" fill="#b0c4de" font-size="10">of Earth's surface</text>
+            </svg>
+            <p class="svg-caption">SVG Graphic — Oceans absorb 90% of excess heat</p>
+        </div>
+    </section>
+
+    <!-- SECTION 3: QUIZ -->
+    <section id="quiz" class="quiz-section">
+        <h2>🧠 Environmental Quiz</h2>
+        <div class="quiz-container" id="quizContainer">
+            <div class="quiz-progress"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="question-counter">Question <span id="qNum">1</span> of 5</div>
+            <div class="question-text" id="questionText">Loading...</div>
+            <div class="options-grid" id="optionsGrid"></div>
+            <div class="feedback-area" id="feedbackArea"></div>
+        </div>
+        <div class="quiz-result" id="quizResult" style="display:none">
+            <div class="result-icon">🏆</div>
+            <h3>Quiz Complete!</h3>
+            <p>You scored <span id="finalScore" class="score-highlight">0</span> / 5</p>
+            <div class="result-message" id="resultMessage"></div>
+            <button onclick="resetQuiz()" class="btn btn-primary">🔄 Try Again</button>
+        </div>
+    </section>
+
+    <!-- SECTION 4: GALLERY -->
+    <section id="gallery" class="gallery-section">
+        <h2>🖼️ Environmental Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400" alt="Mountains">
+                <div class="gallery-overlay"><h4>🏔️ Alpine Ecosystems</h4><p>Glaciers retreating at unprecedented rates</p></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400" alt="Ocean">
+                <div class="gallery-overlay"><h4>🌊 Marine Biodiversity</h4><p>Coral reefs support 25% of marine species</p></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400" alt="Solar">
+                <div class="gallery-overlay"><h4>☀️ Renewable Energy</h4><p>Solar capacity grew 22% in 2024</p></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400" alt="Forest">
+                <div class="gallery-overlay"><h4>🌲 Forest Conservation</h4><p>Forests absorb 2.6B tonnes of CO₂ yearly</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>🌿 EcoVibe | Multimedia Systems & Applications - by geofrey esho</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
